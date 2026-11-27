@@ -1,116 +1,143 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include "get_next_line.h"
 
-const char	*is_newline(const char *contents)
+const char	*is_newline(const char *stash)
 {
 	int	i;
 
-	if (contents == NULL || *contents == '\0')
+	if (stash == NULL || *stash == '\0')
 		return (NULL);
 	i = 0;
-	while (contents[i])
+	while (stash[i])
 	{
-		if (contents[i] == '\n')
-			return (&contents[i]);
+		if (stash[i] == '\n')
+			return (&stash[i]);
 		i++;
 	}
 	return (NULL);
 }
-static int	ft_strlen(const char *str)
+
+int	ft_strlen(const char *str)
 {
 	int	i;
 
+	if (!str)
+		return (-1);
 	i = 0;
 	while (str[i])
 		i++;
 	return (i);
 }
 
-char	*line_extraction(const char *buffer, int *status)
+char	*line_extraction(const char *stash)
 {
 	size_t	line_length;
 	char	*line_copy;
 	size_t	i;
-	char	*newline_ptr;
+	const char	*newline_ptr;
 
-	if (!buffer)
+	if (!stash)
 		return (NULL);
-	newline_ptr = is_newline(buffer);
+	newline_ptr = is_newline(stash);
 	line_length = 0;
 	if (newline_ptr)
-		line_length = newline_ptr - buffer + 1;
+		line_length = newline_ptr - stash + 1;
 	else
-		line_length = ft_strlen(buffer);
+		line_length = ft_strlen(stash);
 	line_copy = malloc(line_length + 1);
 	if (!line_copy)
 		return (NULL);
 	i = 0;
 	while (i < line_length)
 	{
-		line_copy[i] = buffer[i];
+		line_copy[i] = stash[i];
 		i++;
 	}
 	line_copy[i] = '\0';
-	*status = 1;
 	return (line_copy);
 }
 
-char	*remainder_extraction(const char *buffer, int *status, size_t i)
+char	*remainder_extraction(const char *stash)
 {
 	size_t	j;
+	size_t	i;
 	char	*remainder_line;
 
-	if (!buffer || *buffer == '\0')
+	if (!stash || *stash == '\0')
+		return (NULL);
+	if (!is_newline(stash))
 		return (NULL);
 	i = 0;
-	while (buffer[i] && buffer[i] != '\n')
+	while (stash[i] && stash[i] != '\n')
 		i++;
-	if (!buffer[i])
-	{
-		*status = 0;
+	if (stash[i] == '\n' && stash[i + 1] == '\0')
 		return (NULL);
-	}
-	remainder_line = malloc(ft_strlen(buffer) - ++i + 1);
+	remainder_line = malloc(ft_strlen(stash) - ++i + 1);
 	if (!remainder_line)
 		return (NULL);
-	j = 0;
-	while (buffer[i + j])
-	{
-		remainder_line[j] = buffer[i + j];
-		j++;
-	}
+	j = -1;
+	while (stash[i + ++j])
+		remainder_line[j] = stash[i + j];
 	remainder_line[j] = '\0';
-	*status = 1;
 	return (remainder_line);
 }
 
-int main()
+char	*ft_strdoubledup(char *new_stash, const char *stash, const char *buffer)
 {
+	int	i;
+	int	j;
 
-
-
-
-	
-	// IS_NEWLINE TESTS
-	//-----------------
-
-    // const char  *FD;
-
-    // FD = "Hello\nWorld";
-    // printf("%s", FD);
-    // printf("\n\nGives \n\n");
-    // printf("%s\n\n", is_newline(FD));
-
-    // FD = "\nHello";
-    // printf("%s", FD);
-    // printf("\n\nGives \n\n");
-    // printf("%s\n\n", is_newline(FD));
-
-    // FD = "NULL";
-    // if (is_newline(FD))
-    //     printf("%s\n", is_newline(FD));
-    // else
-    //     printf("No newline found\n");
-
-	//--------------------
+	if (!new_stash)
+		return (NULL);
+	i = -1;
+	while (stash[++i])
+		new_stash[i] = stash[i];
+	j = -1;
+	while (buffer[++j])
+		new_stash[i + j] = buffer[j];
+	new_stash[i + j] = '\0';
+	return (new_stash);
 }
+
+// int main()
+// {
+// 	int status = 0;
+// 	const char *buffer = "ab[\n]cde[\n]prt";
+
+// 	// printf("ab\n -----> %s\n", remainder_extraction(buffer, &status));
+// 	// printf("status = %d\n", status);
+
+// 	printf("%s\n", remainder_extraction(buffer, &status));
+// 	printf("status = %d\n", status);
+	
+// Remainder extraction TESTS
+// ------------------
+
+// 
+// 
+// 
+// 
+// 	
+
+// 	// IS_NEWLINE TESTS
+// 	//-----------------
+
+//     // const char  *FD;
+
+//     // FD = "Hello\nWorld";
+//     // printf("%s", FD);
+//     // printf("\n\nGives \n\n");
+//     // printf("%s\n\n", is_newline(FD));
+
+//     // FD = "\nHello";
+//     // printf("%s", FD);
+//     // printf("\n\nGives \n\n");
+//     // printf("%s\n\n", is_newline(FD));
+
+//     // FD = "NULL";
+//     // if (is_newline(FD))
+//     //     printf("%s\n", is_newline(FD));
+//     // else
+//     //     printf("No newline found\n");
+
+// 	//--------------------
+// }
