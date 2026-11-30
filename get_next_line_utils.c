@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: luschuma <luschuma@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 12:10:14 by luschuma          #+#    #+#             */
+/*   Updated: 2026/11/30 12:40:30 by luschuma         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
 
 const char	*is_newline(const char *stash)
@@ -30,9 +42,9 @@ int	ft_strlen(const char *str)
 
 char	*line_extraction(const char *stash)
 {
-	size_t	line_length;
-	char	*line_copy;
-	size_t	i;
+	size_t		line_length;
+	char		*line_copy;
+	size_t		i;
 	const char	*newline_ptr;
 
 	if (!stash)
@@ -108,7 +120,6 @@ char	*ft_strdoubledup(char *new_stash, const char *stash, const char *buffer)
 
 // 	printf("%s\n", remainder_extraction(buffer, &status));
 // 	printf("status = %d\n", status);
-	
 // Remainder extraction TESTS
 // ------------------
 

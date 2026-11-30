@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: luis <luis@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: luschuma <luschuma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 17:28:08 by luis              #+#    #+#             */
-/*   Updated: 2026/11/27 23:35:27 by luis             ###   ########.fr       */
+/*   Updated: 2026/11/30 12:13:11 by luschuma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,13 @@
 
 char	*get_next_line(int fd)
 {
-	static char *stash;
+	static char	*stash;
 	char		buffer[BUFFER_SIZE + 1];
 	char		*new_stash;
-	char 		*line;
+	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE < 1)
 		return (NULL);
-
 	stash = get_next_line_2(fd, stash, buffer);
 	line = line_extraction(stash);
 	new_stash = remainder_extraction(stash);
@@ -30,11 +29,12 @@ char	*get_next_line(int fd)
 	stash = new_stash;
 	return (line);
 }
+
 char	*get_next_line_2(int fd, char *stash, char *buffer)
 {
-	int			bytes_read;
-	
-	while (!is_newline(stash))
+	int	bytes_read;
+
+	while (!(is_newline(stash)))
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read < 0)
@@ -44,7 +44,7 @@ char	*get_next_line_2(int fd, char *stash, char *buffer)
 			return (NULL);
 		}
 		if (bytes_read == 0)
-			break;
+			break ;
 		buffer[bytes_read] = '\0';
 		stash = malloc_stash(stash, buffer);
 	}
@@ -80,26 +80,26 @@ char	*malloc_stash(char *stash, char *buffer)
 	return (new_stash);
 }
 
-int	main()
-{
-	int	fd;
-	char *line;
+// int	main(void)
+// {
+// 	int		fd;
+// 	char	*line;
 
-	line = malloc(1);
-	fd = open("text.txt", O_RDONLY);
-	if (fd < 1)
-		return -1;
-	while (line)
-	{
-		line = get_next_line(fd);
-		printf("%s", line);
-		free(line);
-	}
-	free(line);
-	line = NULL;
-	close(fd);
-	return (0);
-}
+// 	line = malloc(1);
+// 	fd = open("text.txt", O_RDONLY);
+// 	if (fd < 1)
+// 		return -1;
+// 	while (line)
+// 	{
+// 		line = get_next_line(fd);
+// 		printf("%s", line);
+// 		free(line);
+// 	}
+// 	free(line);
+// 	line = NULL;
+// 	close(fd);
+// 	return (0);
+// }
 
 // MALLOC_STASH TESTS
 // ----------------------
