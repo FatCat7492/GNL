@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: luschuma <luschuma@student.42.fr>          +#+  +:+       +#+        */
+/*   By: luis <luis@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 17:28:08 by luis              #+#    #+#             */
-/*   Updated: 2026/11/30 12:13:11 by luschuma         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:38:15 by luis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,17 +16,21 @@
 char	*get_next_line(int fd)
 {
 	static char	*stash;
-	char		buffer[BUFFER_SIZE + 1];
+	char		*buffer;
 	char		*new_stash;
 	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE < 1)
+		return (NULL);
+	buffer = malloc((unsigned long)(BUFFER_SIZE) + 1);
+	if (!buffer)
 		return (NULL);
 	stash = get_next_line_2(fd, stash, buffer);
 	line = line_extraction(stash);
 	new_stash = remainder_extraction(stash);
 	free(stash);
 	stash = new_stash;
+	free(buffer);
 	return (line);
 }
 
@@ -55,7 +59,7 @@ char	*get_next_line_2(int fd, char *stash, char *buffer)
 
 char	*malloc_stash(char *stash, char *buffer)
 {
-	int		i;
+	int		stash_length;
 	char	*new_stash;
 	int		buffer_length;
 
@@ -66,17 +70,13 @@ char	*malloc_stash(char *stash, char *buffer)
 			return (NULL);
 		stash[0] = '\0';
 	}
-	if (buffer)
-		buffer_length = ft_strlen(buffer);
-	i = 0;
-	while (stash[i])
-		i++;
-	new_stash = malloc(i + buffer_length + 1);
+	buffer_length = ft_strlen(buffer);
+	stash_length = ft_strlen(stash);
+	new_stash = malloc(stash_length + buffer_length + 1);
 	if (!new_stash)
 		return (NULL);
 	new_stash = ft_strdoubledup(new_stash, stash, buffer);
 	free(stash);
-	stash = NULL;
 	return (new_stash);
 }
 
