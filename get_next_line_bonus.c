@@ -6,7 +6,7 @@
 /*   By: luis <luis@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 17:28:08 by luis              #+#    #+#             */
-/*   Updated: 2026/12/01 12:06:11 by luis             ###   ########.fr       */
+/*   Updated: 2026/12/01 13:37:51 by luis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,22 +15,22 @@
 
 char	*get_next_line(int fd)
 {
-	static char	*stash;
-	char		*buffer[1024];
+	static char	*stash[1024];
+	char		*buffer;
 	char		*new_stash;
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE < 1)
+	if (fd < 0 || fd > 1024 || BUFFER_SIZE < 1)
 		return (NULL);
-	buffer[fd] = malloc((unsigned long)(BUFFER_SIZE) + 1);
-	if (!buffer[fd])
+	buffer = malloc((unsigned long)(BUFFER_SIZE) + 1);
+	if (!buffer)
 		return (NULL);
-	stash = get_next_line_2(fd, stash, buffer[fd]);
-	line = line_extraction(stash);
-	new_stash = remainder_extraction(stash);
-	free(stash);
-	stash = new_stash;
-	free(buffer[fd]);
+	stash[fd] = get_next_line_2(fd, stash[fd], buffer);
+	line = line_extraction(stash[fd]);
+	new_stash = remainder_extraction(stash[fd]);
+	free(stash[fd]);
+	stash[fd] = new_stash;
+	free(buffer);
 	return (line);
 }
 
